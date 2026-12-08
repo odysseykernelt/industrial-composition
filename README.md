@@ -8,12 +8,12 @@ One focal element, one repeated order, one controlled break — then color assig
 
 `SKILL.md` is a deterministic procedure an agent can execute:
 
-- **§0 Four inputs** — fix `focus` / `order` / `break` / `palette` before drawing
+- **§0 Four inputs** — fix `focus` / `order` / `break` / `palette` before drawing (and declare deliverable defaults)
 - **§1 Flatness diagnosis** — name the failure first; fix in order
 - **§2 Two ways to build tension** — A1 negative-space collision, A2 full-bleed montage, or B order → anomaly → break
 - **§2.5 Six layout skeletons** — centre / mirror / diagonal / curve / triangle / golden
-- **§3 Color: clean ground, fluorescent mark, bloom** — three families, a ladder, and a screenshot gate
-- **§4 Form density** — any mass above 25% is built from parts (halftone / matrix / swarm)
+- **§3 Color: clean ground, fluorescent mark, bloom** — three families, a ladder, and screenshot / grayscale gates
+- **§4 Form density** — any focal geometric mass above 25% is built from parts (halftone / matrix / swarm)
 - **§5 Hand, not generator** — jitter, variants, one justified mistake
 - **§6 Type as image** — type is a mass, not a headline; alignment follows the form
 - **§7 Layer order** — five layers, each may occlude the one behind
@@ -25,7 +25,9 @@ One focal element, one repeated order, one controlled break — then color assig
 
 ## Examples
 
-Six programmatic renders from the same procedure. Every `.html` is self-contained (one file, seeded, no external assets); every `.png` is its screenshot.
+Six programmatic renders from earlier iterations of the procedure. Every `.html` is self-contained (one file, seeded, no external assets); every `.png` is its screenshot.
+
+> Note: these `assets/` files are archival exploratory studies from an earlier draft of the spec (some use monospace labels, paper-grain grounds, or non-bloom accents). Follow [`SKILL.md`](SKILL.md) and its §8 gates whenever an example differs from the rules.
 
 | File | What it shows |
 |---|---|

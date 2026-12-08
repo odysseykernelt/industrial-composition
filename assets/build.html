@@ -193,14 +193,13 @@ ctx.fillStyle=STRUCT.L34;
 ctx.font='400 13.5px "Helvetica Neue",Helvetica,Arial,sans-serif';
 const lines=[
   'Above, a field of 800 dots is pushed toward a shape at once.',
-  'Below, 25 cells are filled one position at a time.',
+  'Below, 24 cells are filled one position at a time.',
   'Same left edge. Same right edge. Different clock.',
 ];
 lines.forEach((ln,i)=>ctx.fillText(ln,TX,722+i*22));
 
 // ── micro: three marks, not a spec sheet ─────
 t('diffusion · σ 96 → 3.5', TX, 826, STRUCT.L62, 10);
-t
 
 // ── corner marks ─────────────────────────────
 ctx.fillStyle=MARK.acid;ctx.fillRect(W-92,58,26,26);

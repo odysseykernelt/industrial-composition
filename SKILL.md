@@ -9,7 +9,7 @@ Build a flat composition from a fixed procedure, not from taste. The procedure i
 
 Use this skill for posters, data plates, covers, MG frames, world/character sheets, and abstract exercises — anything that must read as one designed object rather than an illustration or a dashboard.
 
-Working language: write the four inputs down before drawing. If you cannot fill all four, you are not ready to draw.
+Working language: write the four inputs down before drawing. If you cannot fill all four, you are not ready to draw. Unless another format is requested, deliver a self-contained single-file HTML5 `<canvas>` (seeded, ≥1600px on the long edge) and output the four inputs (plus the §12 table when decomposing a reference) before drawing.
 
 ---
 
@@ -20,7 +20,7 @@ Working language: write the four inputs down before drawing. If you cannot fill 
 | `focus` | the one thing the eye lands on first | one noun + one measurement |
 | `order` | the repeated structure the eye learns in 3 seconds | a unit + its rule |
 | `break` | the single violent moment | what breaks + by how much |
-| `palette` | three families, each with a ladder | ground / structure / mark, 2–4 values each |
+| `palette` | three families, each with a ladder | 1 clean ground / 2–3 structure / 1–2 fluorescent mark |
 
 Write them as a list. Example:
 
@@ -28,7 +28,7 @@ Write them as a list. Example:
 focus: the dial, 40% of height
 order: 12 holes on one circle, 30° apart
 break: the handset cuts the word at 18°, offset 14px
-palette: paper L96/92/86 · ink L14/24/34 · red L48
+palette: ground L94 · structure L14/28/46 · mark #FF5A1F (with bloom)
 ```
 
 ---
@@ -63,7 +63,7 @@ Two masses act on each other. Neither is "background".
 Two legal topologies under A — pick one, do not split the difference:
 
 - **A1 negative-space collision** (Lissitzky 1919, Popova 1917). Neutral paper holds 35–55% of the canvas. 2–3 masses, each independent in angle, cross along one diagonal. The white is composition, not leftover. Use when the subject is an idea or an object with no photograph.
-- **A2 full-bleed montage** (Klutsis 1930s). Almost no blank paper. A high-density photographic or halftone field fights 1–2 hard-cut solid masses. The background is another image, not emptiness. Use when the subject has a real photo, scan, or texture behind it.
+- **A2 full-bleed montage** (Klutsis 1930s). Almost no blank paper. A hard-cut photographic or halftone layer covers most of the flat ground beneath 1–2 hard-cut solid masses. The visible field is another image, not emptiness. Use when the subject has a real photo, scan, or texture behind it.
 
 ### B. Order → anomaly → break (Swiss / minimal)
 
@@ -103,12 +103,12 @@ Two rules decide the whole palette: the ground stays **clean**, and the mark **r
 
 | Family | Share | Values | Behaviour |
 |---|---|---|---|
-| `ground` | 60–80% | **1** | one flat clean color; no texture, no gradient, no vignette. Paper white, ink black, or a single saturated field |
+| `ground` | 50–80% | **1** | one flat clean color; no texture, no gradient, no vignette. Paper white, ink black, or a single saturated field (under A2 montage, most of this ground is covered by the hard-cut photo/halftone form) |
 | `structure` | 15–30% | 2–3 | neutral steps only, clearly separated in lightness; carries the forms |
 | `mark` | 4–10% | **1–2** | **fluorescent**: lime `#D6FF3F`, cyan `#22E0FF`, magenta `#FF2FA0`, orange `#FF5A1F`; never muted |
 
 Rules:
-- The ground is one value. If the background has a grain, dots, or a gradient, it is no longer a clean ground — pick one of the other presets.
+- The ground is one value. If the visible ground has grain, dots, a gradient, or a vignette, it fails — move every texture inside a form (or switch to A2 with a hard-cut photo/halftone layer over the flat ground).
 - Structure and ground differ by **≥35 L**. Structure steps differ by **≥12 L**.
 - The mark is fluorescent, so it is **never** a large flat fill and never a mid-tone. It occupies 4–10% and only where the eye should land.
 - **Bloom, not glow filter.** A mark gets a radial falloff around it: solid core, soft edge, ~30–60% of its area diffusing into the ground. Two or three blooms per plate at most; bloom on everything reads as a filter.
@@ -117,13 +117,13 @@ Rules:
 
 **Screenshot gate:** view the plate at 50% zoom as if it were a phone photo. If the ground shows banding, dots, or noise, it is not clean; if the mark reads as a flat swatch rather than a light source, it has no bloom.
 
-**Grayscale gate:** desaturate the canvas. The fluorescent mark should nearly vanish (it is light, not colour) while structure and ground keep ≥30 L apart. If the whole plate turns one value, the support families have no ladder.
+**Grayscale gate:** desaturate the canvas. The composition must not depend on the mark's hue to read: structure and ground still keep ≥30 L apart, and the focus and order still hold on lightness alone. If the whole plate turns one value, the support families have no ladder.
 
 ---
 
 ## 4. Form density: a large form is built, not drawn
 
-Any form above 25% of the canvas must be assembled from parts. A single path is an icon, not a composition.
+Any focal or foreground geometric form above 25% of the canvas (other than ground divisions, photographic bases, or display letterforms) must be assembled from parts. A single large closed path is an icon, not a composition.
 
 Three permitted constructions:
 
@@ -140,7 +140,7 @@ Constraints:
 **Two additions that separate a digital plate from a vector diagram:**
 
 - **Image base.** A mass may be a real image (photo, 3D render, scan, pattern) rather than a drawn path — then geometry is its frame, not its substitute. Give the image a hard cut, not a soft mask, and keep at most one image per canvas, otherwise it becomes a collage.
-- **Outline.** Give the one or two leading masses a 1–2px outline in a saturated hue that appears nowhere else at that size. The outline is what lifts a form off the ground; a cut edge alone reads flat. Do not outline everything — outline plus fill on the same form is a sticker.
+- **Outline.** Give the one or two leading masses a 1–2px outline in a saturated hue that appears nowhere else at that size. The outline is what lifts a form off the ground; a cut edge alone reads flat. Do not outline every filled shape — uniform outlines across all filled forms turn the plate into stickers.
 
 ---
 
@@ -153,6 +153,7 @@ Repetition is where a machine looks most like a machine. Fix it at the part leve
 - **No single straight stroke.** Break long lines into two segments or a slight curve. Endpoints miss the centre by 1–3px.
 - **Allow one or two mistakes.** An extra mark, a broken line, a spill.
 - **Even distribution is the tell.** A radial field at 360/120° is a screensaver. Sweep angles unevenly; let density clump.
+- **Under §2 B (Order → anomaly → break).** Keep base unit geometry uniform enough that the single anomaly stays unmistakable; apply subtle ±2–4% variation to stroke start or interior texture rather than breaking grid alignment.
 
 Every imprecision carries a reason. Torn edge = a flag. Double image = influence. Hand-drawn frame = the print was made by hand. Texture patch = a material. If you cannot say why the deviation points that way, delete it.
 
@@ -180,7 +181,7 @@ Type stack (no monospace anywhere):
 - text: humanist sans or serif, 11–16px, line-height 1.45–1.6
 - micro: same family as text, 8–10px
 
-Display must be ≥8× the text size. On a 1600px canvas, display ≥90px.
+Display must be ≥8× the text size. On a 1600px canvas, display ≥90px (≥128px if body text is 16px).
 
 ---
 
@@ -198,7 +199,7 @@ Each layer may occlude the one behind. A layer that never occludes is decoration
 
 **Measurement grammar.** The technical read comes from the structure layer, not from decoration: a crosshair on centre lines, edge ticks, a dot or line grid at 6–10% opacity, small numbered boxes, and hairline leaders that end in a crosshair dot or a small flat tag. Keep every rule at 0.5–1px and one neutral step below structure — findable at 100%, invisible at 50%. Three to five tags per plate; more turns the plate into a UI mockup.
 
-**Carrier.** A carrier holds the information the focus does not carry, and it is never the focus itself. It is a division of the plate, not a rectangle pasted on top: its edge must land on an existing line (grid, margin, or focus axis), and its size must be a stated proportion of the canvas (1/3, 0.618, or a grid module). If you cannot name the line and the proportion, it is a patch. Type on a carrier runs in two sizes only — a 10–14px label row and a 6–8px micro row. No shadow, no rounded corner; both turn paper into a UI card.
+**Carrier.** A carrier holds the information the focus does not carry, and it is never the focus itself. It is a division of the plate, not a rectangle pasted on top: its edge must land on an existing line (grid, margin, or focus axis), and its size must be a stated proportion of the canvas (1/3, 0.618, or a grid module). If you cannot name the line and the proportion, it is a patch. Type on a carrier runs in two sizes only — a 10–14px label row and an 8–10px micro row. No shadow, no rounded corner; both turn paper into a UI card.
 
 **Areas are divisions, not additions.** You do not place a large dark area on a finished plate to add weight; you divide the plate first, then assign values to the divisions. A large area that crosses structure without continuing any line of it is a patch, and a patch is a defect however good the single shape looks on its own. Test: name the two lines the area's edges follow and the proportion it occupies. If either answer is missing, delete the area and re-divide.
 
@@ -206,7 +207,7 @@ Each layer may occlude the one behind. A layer that never occludes is decoration
 
 **Clean ground, textured form.** The background stays one flat colour. Every grain, dot field, running-text texture, or scan pattern belongs to a *form* — clipped inside it, never wallpaper across the page. A textured ground is the single fastest way to make a plate look like a filter was applied.
 
-**Emptiness is a shape.** With a clean ground, empty area is free, so it must be *shaped*: a wedge, a band, a column of air running from the focus to an edge. Decide its outline before you decide what sits next to it. Empty area that is merely "the leftover" reads as unfinished; empty area with an edge reads as a decision. Aim for the ground to be 40–65% empty, with the emptiness touching the focus on at least one side.
+**Emptiness is a shape.** With a clean ground, empty area is free, so it must be *shaped*: a wedge, a band, a column of air running from the focus to an edge. Decide its outline before you decide what sits next to it. Empty area that is merely "the leftover" reads as unfinished; empty area with an edge reads as a decision. Aim for 40–65% unobstructed empty ground (35–55% in dense A1 collisions; lower in A2 full-bleed montage), with the emptiness touching the focus on at least one side.
 
 ---
 
@@ -215,16 +216,16 @@ Each layer may occlude the one behind. A layer that never occludes is decoration
 Check before delivery. Any failure means the canvas is not done.
 
 1. **Focus** — squint; one thing wins.
-2. **Order** — the repeat is visible at 10% zoom.
+2. **Order** — the repeat is visible at 10% zoom (≥12 units).
 3. **Break** — exactly one, and it is justified by the content.
 4. **Layer** — at least one occlusion between layers.
 5. **Palette ladder** — structure has ≥2 values; the ground is one clean value; the mark is fluorescent with bloom, 4–10% area.
-6. **Density** — every form above 25% meets its §4 minimum: ≥400 dots, or ≥24 cells, or ≥300 segments.
-7. **Type** — no monospace; display ≥8× text; text sits on a form, not beside it.
+6. **Density** — every built form above 25% meets its §4 minimum: ≥400 dots, or ≥24 cells, or ≥300 segments.
+7. **Type** — no monospace; display ≥8× text; non-headline text aligns to its form/axis or exits to the edge (not boxed beside forms like a dashboard).
 8. **No fabricated data** — numbers on the canvas must come from a real source or be marked as demonstration.
 9. **Hide the focus** — cover it; what remains must still read as a complete graphic order, not as leftover background.
 10. **Contrast budget** — at most two high-contrast focal elements. A third flattens the first two.
-11. **Ground is clean** — at 50% zoom the background shows no grain, dots, banding, or vignette. If it does, the preset was wrong.
+11. **Ground is clean** — at 50% zoom the visible ground shows no grain, dots, banding, or vignette; all texture lives clipped inside forms (or inside the A2 photo/halftone layer).
 12. **Mark is light, not swatch** — the fluorescent accent has a falloff into the ground and reads as a light source. A flat swatch fails.
 13. **Adjacent plates differ** — in any delivery of two or more, no two adjacent plates share both skeleton and material. If they do, name the one you are redoing.
 14. **One imprecision** — at least one deviation from the machine-perfect form, and you can say what it points to.
@@ -240,7 +241,7 @@ Check before delivery. Any failure means the canvas is not done.
 | reads as an illustration | every shape is a known icon | decompose into primitives, rebuild by rule |
 | flat, no focus | all elements same weight | pick one, give it 2× size and full contrast |
 | busy but dull | uniform density | make one region 40%+ covered, another under 5% |
-| cold | no material | add one texture family (paper, halftone, scan noise) |
+| cold | no material | add one texture family clipped inside a form (halftone, hatch, scan noise, or paper grain) |
 | generic | palette is three flat hues | add a ladder inside each family |
 | same plate twice | preset used as a recipe | change the skeleton, or change the material base, and say which |
 | background feels like a filter | ground has grain or gradient | one clean ground value; move the texture onto a form |
@@ -257,7 +258,7 @@ Two passes. The first four happen before drawing; the rest are the §8 gates, in
 
 ```
 [ ] four inputs written — focus / order / break / palette
-[ ] subject verb read before the preset is chosen
+[ ] subject verb read before choosing a starting preset (§11)
 [ ] tension type chosen — A1, A2, or B
 [ ] skeleton chosen, and it is not the previous plate's skeleton
 ```
@@ -270,12 +271,12 @@ Two passes. The first four happen before drawing; the rest are the §8 gates, in
 [ ] 3 break — exactly one, justified by the content
 [ ] 4 layer — at least one occlusion between layers
 [ ] 5 palette ladder — structure ≥2 values; ground one clean value; mark fluorescent with bloom, 4–10% area
-[ ] 6 density — every form above 25% meets its §4 minimum (400 dots / 24 cells / 300 segments)
-[ ] 7 type — no monospace; display ≥8× text; text sits on a form
+[ ] 6 density — every built form above 25% meets its §4 minimum (400 dots / 24 cells / 300 segments)
+[ ] 7 type — no monospace; display ≥8× text; non-headline text aligns to form/axis or exits to the edge
 [ ] 8 no fabricated data — numbers come from a real source or are marked as demonstration
 [ ] 9 hide the focus — what remains still reads as a complete order
 [ ] 10 contrast budget — at most two high-contrast focal elements
-[ ] 11 ground is clean — at 50% zoom, no grain, dots, banding, or vignette
+[ ] 11 ground is clean — at 50% zoom, no grain, dots, banding, or vignette on visible ground
 [ ] 12 mark is light — the accent has a falloff and reads as a light source
 [ ] 13 adjacent plates differ — no two neighbours share skeleton and material
 [ ] 14 one imprecision — at least one deviation from the machine-perfect form, and you can say what it points to
@@ -292,8 +293,8 @@ A preset is where you start, never where you finish. It fixes the topology and t
 | Preset | Tension | Palette (L values) | Material / type move |
 |---|---|---|---|
 | **P1 acute pierce** | A1 — a wedge or tilted bar pierces a circle or plane; whitespace 35–55% | clean ground paper L94 · structure black L12 + deep brown L22 · fluorescent mark (one hue, 4–10%) | one coarse halftone field + jittered hand-drawn frame; type rotated to match the diagonal |
-| **P2 industrial montage** | A2 — three layers full-bleed: photo base + industrial mass + torn colour field | clean ground warm grey L72 · structure black dot-field L35/15 · fluorescent mark over the photo | halftone or double-exposure ghosting + 8–12-vertex torn polygon cut; three text angles (0°/90°/−25°) |
-| **P3 pure type with a fold** | B — a 45° chevron rule splits the page | clean ground print paper L92 · structure ink L14/24 · fluorescent mark as reversed-out fields | display type fills 90% width with a texture inside the strokes; one 45° chevron band as divider; body in 2–3 columns at 8–11px |
+| **P2 industrial montage** | A2 — three layers full-bleed: photo base + industrial mass + torn colour field | clean ground warm grey L72 · structure black dot-field L35/15 · fluorescent mark over the photo | halftone or double-exposure ghosting + 8–12-vertex torn polygon cut; text angles locked to montage axes (e.g. 0°/90° or 0°/−25°, max two per block) |
+| **P3 pure type with a fold** | B — a 45° chevron rule splits the page | clean ground print paper L92 · structure ink L14/24 · one localized fluorescent accent with bloom cutting the fold | display type fills 90% width with a texture inside the strokes; one 45° chevron band as divider; body in 2–3 columns at 11–14px |
 | **P4 constructivist pure** | A1 — one oblique cut divides the ground; 2 flat colours + 1 fluorescent accent | clean ground paper L92 · structure ink L12 · fluorescent mark, single hue, 4–10% | one element — usually the display type — is large enough to be cropped by the canvas edge; bloom on the mark; no gradient elsewhere, no shadow |
 
 **Batch gate (hard).** Across any delivery of two or more plates, no two *adjacent* plates may share both the same skeleton and the same material combination. Change one of the two, and state which one you changed. A set where every plate is "oblique cut + oversized type + halftone + clean paper" is one plate printed three times; it does not count as a series.
@@ -304,7 +305,7 @@ P4 is the 1920s recipe the other three presets modernise. Four parts, each indep
 1. **oblique cut** — one or two straight lines divide the ground; both sides are flat colour, not gradient
 2. **oversized type** — the headline is sized by the canvas, not by legibility; it runs off an edge
 3. **photo collage** — a cut photograph replaces drawn detail; hard cut, no mask
-4. **ink on paper** — grain, misregistration, uneven ink density; the flaw is the material
+4. **ink on paper** — grain, misregistration, uneven ink density clipped inside the ink/print forms (never as a full-page ground filter); the flaw is the material
 
 If a plate has none of these four and is not built from texture instead, it is a vector diagram, not a composition.
 
@@ -339,7 +340,7 @@ Pick exactly one. Each operator changes the source in one way and nothing else.
 Using two operators at once produces an illustration of the source, not a composition from it.
 
 **Step 3 — series rule (only when a series is asked for)**
-Keep the skeleton and collision axis fixed. In V2 change one structural thing — not just the text: swap the skeleton (§2.5), swap the material base (photo → halftone → drawn), or move the focus to the opposite corner. Changing only language, copy, or accent hue is a duplicate, not a version.
+Keep the subject fixed. In V2 change one structural thing — not just the text: swap the skeleton (§2.5), swap the material base (photo → halftone → drawn), or move the focus to the opposite corner while holding the collision axis (or invert the palette). Changing only language, copy, or accent hue is a duplicate, not a version.
 
 **Invert check.** Before calling a plate done, redraw it with ground and structure values swapped — one colour flip, no layout change. If the focus and the order still read, the composition is built on form; if it collapses, the values were doing the work. The inverted copy is also the cheapest V2 for a series: same skeleton, same material, opposite ground.
 
@@ -351,7 +352,7 @@ Output the extraction table before drawing:
 | axis | value |
 |---|---|
 | anchor | the one thing a viewer can name in under a second |
-| primitives | two to four, at most |
-| topology | the order: connection, cutting, stacking, radiation, or enclosure |
+| primitives | two to three, at most |
+| topology | pierce / bite / shear / stack-and-offset / chevron-split + primary diagonal |
 | value & material | which value carries it, and what it is made of |
 ```
