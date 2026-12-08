@@ -154,7 +154,7 @@ Repetition is where a machine looks most like a machine. Fix it at the part leve
 - **Allow one or two mistakes.** An extra mark, a broken line, a spill.
 - **Even distribution is the tell.** A radial field at 360/120° is a screensaver. Sweep angles unevenly; let density clump.
 
-Every imprecision carries a reason. Torn edge = a flag. Double image = influence. Hand-drawn frame = the print was made by hand. Texture block = a material. If you cannot say why the deviation points that way, delete it.
+Every imprecision carries a reason. Torn edge = a flag. Double image = influence. Hand-drawn frame = the print was made by hand. Texture patch = a material. If you cannot say why the deviation points that way, delete it.
 
 Rule: if a machine could produce it by looping, a person didn't make it — and if the flaw has no reason, it is noise.
 
@@ -172,7 +172,7 @@ When the word itself is the composition, treat it as a mass, not a headline.
 - **Mix direction.** Vertical characters with horizontal Latin, or the reverse.
 - **Mix scripts.** Display mass in one script, micro labels in another (Latin caps, numerals, romanisation). Two scripts, never three — a third turns the type into decoration.
 - **Information exits to the edge** at 8–10px and never competes.
-- **One foreign object** inside the mass: a photo band, a colour block, a measured line.
+- **One foreign object** inside the mass: a photo band, a measured line, a single flat field.
 - **Alignment rule**: a display headline or a list may sit on a horizontal baseline; every other text block must match the angle of the nearest form edge or the diagonal it belongs to. All-horizontal is a dashboard; all-rotated is noise.
 
 Type stack (no monospace anywhere):
@@ -188,7 +188,7 @@ Display must be ≥8× the text size. On a 1600px canvas, display ≥90px.
 
 Build in five layers, back to front:
 
-1. **ground** — one clean value, edge to edge. No texture, no second ground block.
+1. **ground** — one clean value, edge to edge. No texture, no second ground field.
 2. **structure** — grid, rules, frames, measurement lines; neutral steps only
 3. **second mass** — a low-value field that balances the focus
 4. **built forms** — halftone, matrix, swarm; texture lives here, on the form, not on the ground
@@ -198,7 +198,11 @@ Each layer may occlude the one behind. A layer that never occludes is decoration
 
 **Measurement grammar.** The technical read comes from the structure layer, not from decoration: a crosshair on centre lines, edge ticks, a dot or line grid at 6–10% opacity, small numbered boxes, and hairline leaders that end in a crosshair dot or a small flat tag. Keep every rule at 0.5–1px and one neutral step below structure — findable at 100%, invisible at 50%. Three to five tags per plate; more turns the plate into a UI mockup.
 
-**Carrier.** Most plates need one flat carrier: a white or black rectangle with a hairline edge, one corner tag, and two to four short text blocks inside it. It holds the information the focus does not carry, and it is never the focus itself. Type on a carrier runs in two sizes only — a 10–14px label row and a 6–8px micro row. A carrier with a shadow or a rounded corner stops reading as paper and starts reading as a UI card.
+**Carrier.** A carrier holds the information the focus does not carry, and it is never the focus itself. It is a division of the plate, not a rectangle pasted on top: its edge must land on an existing line (grid, margin, or focus axis), and its size must be a stated proportion of the canvas (1/3, 0.618, or a grid module). If you cannot name the line and the proportion, it is a patch. Type on a carrier runs in two sizes only — a 10–14px label row and a 6–8px micro row. No shadow, no rounded corner; both turn paper into a UI card.
+
+**Areas are divisions, not additions.** You do not place a large dark area on a finished plate to add weight; you divide the plate first, then assign values to the divisions. A large area that crosses structure without continuing any line of it is a patch, and a patch is a defect however good the single shape looks on its own. Test: name the two lines the area's edges follow and the proportion it occupies. If either answer is missing, delete the area and re-divide.
+
+**Proportion is measured, not estimated.** Every large area, margin, and division is a named ratio — 1/2, 1/3, 2/3, 0.618, or a grid module — measured from a stated edge or axis. Nothing large is placed by eye; eyeballed proportions drift a few percent and read as sloppy even when the viewer cannot name the error. When an area looks wrong, re-measure before re-styling.
 
 **Clean ground, textured form.** The background stays one flat colour. Every grain, dot field, running-text texture, or scan pattern belongs to a *form* — clipped inside it, never wallpaper across the page. A textured ground is the single fastest way to make a plate look like a filter was applied.
 
@@ -287,9 +291,9 @@ A preset is where you start, never where you finish. It fixes the topology and t
 
 | Preset | Tension | Palette (L values) | Material / type move |
 |---|---|---|---|
-| **P1 acute pierce** | A1 — a wedge or tilted bar pierces a circle or block; whitespace 35–55% | clean ground paper L94 · structure black L12 + deep brown L22 · fluorescent mark (one hue, 4–10%) | one coarse halftone block + jittered hand-drawn frame; type rotated to match the diagonal |
-| **P2 industrial montage** | A2 — three layers full-bleed: photo base + industrial mass + torn colour block | clean ground warm grey L72 · structure black dot-field L35/15 · fluorescent mark over the photo | halftone or double-exposure ghosting + 8–12-vertex torn polygon cut; three text angles (0°/90°/−25°) |
-| **P3 pure type with a fold** | B — a 45° chevron rule splits the page | clean ground print paper L92 · structure ink L14/24 · fluorescent mark as reversed-out blocks | display type fills 90% width with a texture inside the strokes; one 45° chevron band as divider; body in 2–3 columns at 8–11px |
+| **P1 acute pierce** | A1 — a wedge or tilted bar pierces a circle or plane; whitespace 35–55% | clean ground paper L94 · structure black L12 + deep brown L22 · fluorescent mark (one hue, 4–10%) | one coarse halftone field + jittered hand-drawn frame; type rotated to match the diagonal |
+| **P2 industrial montage** | A2 — three layers full-bleed: photo base + industrial mass + torn colour field | clean ground warm grey L72 · structure black dot-field L35/15 · fluorescent mark over the photo | halftone or double-exposure ghosting + 8–12-vertex torn polygon cut; three text angles (0°/90°/−25°) |
+| **P3 pure type with a fold** | B — a 45° chevron rule splits the page | clean ground print paper L92 · structure ink L14/24 · fluorescent mark as reversed-out fields | display type fills 90% width with a texture inside the strokes; one 45° chevron band as divider; body in 2–3 columns at 8–11px |
 | **P4 constructivist pure** | A1 — one oblique cut divides the ground; 2 flat colours + 1 fluorescent accent | clean ground paper L92 · structure ink L12 · fluorescent mark, single hue, 4–10% | one element — usually the display type — is large enough to be cropped by the canvas edge; bloom on the mark; no gradient elsewhere, no shadow |
 
 **Batch gate (hard).** Across any delivery of two or more plates, no two *adjacent* plates may share both the same skeleton and the same material combination. Change one of the two, and state which one you changed. A set where every plate is "oblique cut + oversized type + halftone + clean paper" is one plate printed three times; it does not count as a series.
