@@ -170,6 +170,7 @@ When the word itself is the composition, treat it as a mass, not a headline.
 - **Cut it.** A rule, a photo, or a second line of type must cross the characters.
 - **Occlude it.** A form may sit on top of the display type, so only half the word survives. If the fragment still reads as a word, the composition is carrying it, not the lettering.
 - **Mix direction.** Vertical characters with horizontal Latin, or the reverse.
+- **Mix scripts.** Display mass in one script, micro labels in another (Latin caps, numerals, romanisation). Two scripts, never three — a third turns the type into decoration.
 - **Information exits to the edge** at 8–10px and never competes.
 - **One foreign object** inside the mass: a photo band, a colour block, a measured line.
 - **Alignment rule**: a display headline or a list may sit on a horizontal baseline; every other text block must match the angle of the nearest form edge or the diagonal it belongs to. All-horizontal is a dashboard; all-rotated is noise.
@@ -196,6 +197,8 @@ Build in five layers, back to front:
 Each layer may occlude the one behind. A layer that never occludes is decoration.
 
 **Measurement grammar.** The technical read comes from the structure layer, not from decoration: a crosshair on centre lines, edge ticks, a dot or line grid at 6–10% opacity, small numbered boxes, and hairline leaders that end in a crosshair dot or a small flat tag. Keep every rule at 0.5–1px and one neutral step below structure — findable at 100%, invisible at 50%. Three to five tags per plate; more turns the plate into a UI mockup.
+
+**Carrier.** Most plates need one flat carrier: a white or black rectangle with a hairline edge, one corner tag, and two to four short text blocks inside it. It holds the information the focus does not carry, and it is never the focus itself. Type on a carrier runs in two sizes only — a 10–14px label row and a 6–8px micro row. A carrier with a shadow or a rounded corner stops reading as paper and starts reading as a UI card.
 
 **Clean ground, textured form.** The background stays one flat colour. Every grain, dot field, running-text texture, or scan pattern belongs to a *form* — clipped inside it, never wallpaper across the page. A textured ground is the single fastest way to make a plate look like a filter was applied.
 
