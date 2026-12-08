@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>NEURAL · composition</title>
+<style>
+  html,body{margin:0;height:100%;background:#06090b;display:flex;align-items:center;justify-content:center}
+  canvas{display:block;width:min(100vw,calc(100vh*1.7778));height:auto}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const W=1600, H=900;
+const c=document.getElementById('c');
+const dpr=Math.min(window.devicePixelRatio||1,2);
+c.width=W*dpr; c.height=H*dpr;
+const ctx=c.getContext('2d');
+ctx.scale(dpr,dpr);
+
+const INK='#ece7db', MUTE='#7f9c98', DIM='#3f5a58', TEAL='#6fc8b8', ORANGE='#e8744a';
+
+// 固定随机
+let seed=20261208;
+const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff;};
+
+function line(x1,y1,x2,y2,col,w=1,dash=[]){
+  ctx.beginPath(); ctx.setLineDash(dash); ctx.strokeStyle=col; ctx.lineWidth=w;
+  ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.setLineDash([]);
+}
+function txt(s,x,y,col=MUTE,size=10,align='left',w='400'){
+  ctx.fillStyle=col; ctx.textAlign=align; ctx.textBaseline='alphabetic';
+  ctx.font=`${w} ${size}px ui-monospace,"SF Mono",Menlo,Consolas,monospace`;
+  ctx.fillText(s,x,y);
+}
+
+// ═══ 底 ═════════════════════════════════════
+const bg=ctx.createLinearGradient(0,0,W,H);
+bg.addColorStop(0,'#0d1c20'); bg.addColorStop(.55,'#081114'); bg.addColorStop(1,'#050b0d');
+ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+
+// ═══ 大字（底纹） ═══════════════════════════
+ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+ctx.fillStyle='rgba(236,231,219,.042)';
+ctx.font='700 300px "Helvetica Neue",Arial,sans-serif';
+ctx.fillText('NEURAL', -20, H-40);
+
+// ═══ 网络结构 ═══════════════════════════════
+const LAYERS=[
+  {x:190, n:11, r:4.2},
+  {x:470, n:9,  r:4.8},
+  {x:750, n:13, r:5.2},
+  {x:1030,n:8,  r:5.6},
+  {x:1310,n:4,  r:7.0}
+];
+const CY=452, GAP=58;
+LAYERS.forEach(L=>{
+  L.ys=[];
+  const span=(L.n-1)*GAP;
+  for(let i=0;i<L.n;i++) L.ys.push(CY - span/2 + i*GAP);
+  L.act = L.ys.map(()=>Math.pow(rnd(),2.2));  // 0..1 激活度
+});
+
+// 切线位置（破坏）
+const CUTX=900, SHIFT=18;
+const cutClipTop = ()=>{ctx.beginPath();ctx.rect(0,0,CUTX,H);ctx.clip();};
+const cutClipBot = ()=>{ctx.beginPath();ctx.rect(CUTX,0,W-CUTX,H);ctx.clip();};
+
+function drawNet(ox){
+  ctx.save(); ctx.translate(ox,0);
+
+  // 层背板（面）
+  LAYERS.forEach((L,i)=>{
+    const top=L.ys[0]-46, bot=L.ys[L.ys.length-1]+46;
+    const g=ctx.createLinearGradient(L.x-34,0,L.x+34,0);
+    g.addColorStop(0,'rgba(111,200,184,0)');
+    g.addColorStop(.5,'rgba(111,200,184,.045)');
+    g.addColorStop(1,'rgba(111,200,184,0)');
+    ctx.fillStyle=g;
+    ctx.fillRect(L.x-34, top, 68, bot-top);
+  });
+
+  // 连线（相邻层，稀疏）
+  for(let li=0;li<LAYERS.length-1;li++){
+    const A=LAYERS[li], B=LAYERS[li+1];
+    A.ys.forEach((ay,ai)=>{
+      for(let k=-1;k<=1;k++){
+        const bi = Math.floor(ai*(B.n-1)/(A.n-1)) + k;
+        if(bi<0||bi>=B.n) continue;
+        const w = .05 + A.act[ai]*.16;
+        line(A.x,ay,B.x,B.ys[bi],`rgba(111,200,184,${w})`,.7);
+      }
+    });
+  }
+
+  // 节点
+  LAYERS.forEach((L,li)=>{
+    L.ys.forEach((y,i)=>{
+      const a=L.act[i];
+      // 底圈
+      ctx.beginPath(); ctx.arc(L.x,y,L.r+1.6,0,7);
+      ctx.strokeStyle=`rgba(111,200,184,${.10+a*.18})`; ctx.lineWidth=.7; ctx.stroke();
+      // 实心
+      ctx.beginPath(); ctx.arc(L.x,y,L.r*(.55+a*.55),0,7);
+      ctx.fillStyle=`rgba(111,200,184,${.07+a*.42})`; ctx.fill();
+      // 高激活发光
+      if(a>.72){
+        ctx.save();
+        ctx.shadowColor='rgba(140,230,214,.7)'; ctx.shadowBlur=16;
+        ctx.beginPath(); ctx.arc(L.x,y,L.r*.7,0,7);
+        ctx.fillStyle=`rgba(180,240,228,${.5+a*.4})`; ctx.fill();
+        ctx.restore();
+      }
+    });
+  });
+
+  ctx.restore();
+}
+
+// 左半（不动）
+ctx.save(); cutClipTop(); drawNet(0); ctx.restore();
+// 右半（错位）
+ctx.save(); cutClipBot(); ctx.translate(0,12); drawNet(SHIFT); ctx.restore();
+
+// ═══ 激活路径（主体，最实） ═════════════════
+// 逐层挑激活最高的节点
+const PICK=[5,3,7,3,3];
+const path=LAYERS.map((L,i)=>({x:L.x, y:L.ys[Math.min(PICK[i], L.ys.length-1)]}));
+// 路径也要跟着切线断
+function drawPath(ox){
+  ctx.save(); ctx.translate(ox,0);
+  ctx.beginPath();
+  path.forEach((p,i)=> i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+  ctx.strokeStyle='rgba(232,116,74,.95)'; ctx.lineWidth=2.6; ctx.stroke();
+  ctx.save();
+  ctx.shadowColor='rgba(232,116,74,.7)'; ctx.shadowBlur=18;
+  ctx.strokeStyle='rgba(232,116,74,.45)'; ctx.lineWidth=1.2; ctx.stroke();
+  ctx.restore();
+  ctx.restore();
+}
+ctx.save(); cutClipTop(); drawPath(0); ctx.restore();
+ctx.save(); cutClipBot(); ctx.translate(0,12); drawPath(SHIFT); ctx.restore();
+
+// 路径上的节点（橙圈）
+function drawPathNodes(ox){
+  ctx.save(); ctx.translate(ox,0);
+  path.forEach(p=>{
+    ctx.beginPath(); ctx.arc(p.x,p.y,9,0,7);
+    ctx.strokeStyle='rgba(232,116,74,.55)'; ctx.lineWidth=1; ctx.stroke();
+  });
+  ctx.restore();
+}
+ctx.save(); cutClipTop(); drawPathNodes(0); ctx.restore();
+ctx.save(); cutClipBot(); ctx.translate(0,12); drawPathNodes(SHIFT); ctx.restore();
+
+// ═══ 切口 ═══════════════════════════════════
+line(CUTX,0,CUTX,H,'rgba(232,116,74,.55)',1.1,[5,6]);
+txt('CUT / L3→L4', CUTX+10, 74, ORANGE, 9);
+
+// 扫描带（横跨 HIDDEN 2）
+const FX=560, FW=330, FY=498, FH=62;
+const sg=ctx.createLinearGradient(FX,0,FX+FW,0);
+sg.addColorStop(0,'rgba(111,200,184,0)');
+sg.addColorStop(.5,'rgba(111,200,184,.085)');
+sg.addColorStop(1,'rgba(111,200,184,0)');
+ctx.fillStyle=sg; ctx.fillRect(FX,FY,FW,FH);
+line(FX,FY,FX+FW,FY,'rgba(111,200,184,.14)',.7);
+line(FX,FY+FH,FX+FW,FY+FH,'rgba(111,200,184,.14)',.7);
+txt('SCAN 0.42–0.58', FX+8, FY-8, DIM, 8);
+
+// ═══ 层标注 ═════════════════════════════════
+LAYERS.forEach((L,i)=>{
+  const nn=['INPUT','HIDDEN 1','HIDDEN 2','HIDDEN 3','OUTPUT'][i];
+  txt(nn, L.x, 208, MUTE, 10, 'center');
+  txt(L.n+' nodes', L.x, 224, DIM, 8.5, 'center');
+  line(L.x, 236, L.x, 246, 'rgba(111,200,184,.22)', .7);
+});
+
+// ═══ 顶部 ═══════════════════════════════════
+txt('NEURAL  /  FORWARD PASS', 64, 76, INK, 15, 'left', '600');
+txt('单条激活路径 · 4 层 · 45 节点', 64, 100, DIM, 10);
+line(64, 122, W-64, 122, 'rgba(236,231,219,.12)', .8);
+
+// 右侧参数
+txt('EPOCH 042', W-64, 76, MUTE, 10, 'right');
+txt('LOSS 0.031', W-64, 100, DIM, 10, 'right');
+
+// ═══ 底部数据 ═══════════════════════════════
+txt('ACT 0.912', 64, H-142, DIM, 9);
+txt('Δt 14.2 ms', 190, H-142, DIM, 9);
+txt('PARAMS 1.2 M', 320, H-142, DIM, 9);
+txt('DEPTH 4', 470, H-142, DIM, 9);
+txt('12:58:40  ·  px→mm ×0.264', W-64, H-142, DIM, 9, 'right');
+
+// 左侧刻度（只到中段）
+for(let i=0;i<7;i++){
+  const y=280+i*62;
+  line(0,y,10,y,'rgba(111,200,184,.18)',.7);
+  if(i%2===0) txt('-'+String(i*4).padStart(2,'0'),16,y+3,DIM,8);
+}
+
+// 暗角
+const vg=ctx.createRadialGradient(W/2,H/2,H*.34,W/2,H/2,H*.92);
+vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,.52)');
+ctx.fillStyle=vg; ctx.fillRect(0,0,W,H);
+</script>
+</body>
+</html>

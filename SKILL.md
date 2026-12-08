@@ -1,173 +1,261 @@
 ---
 name: industrial-composition
-description: 用「点线面构成 + 抽象构成四步法 + 黑白测量语法」做工业感/数据感的平面构成：从具体物提取图形，套上网格准线刻度编号，用点线面的疏密与层次撑起信息密度，再决定它是冷的仪器记录还是活的有机标本。用来做数据可视化海报、世界观/意识构成图、技术感封面、抽象构成练习、黑白 MG 分镜，或用户说「想要工业感/科学感/数据感」「这个图太像个 dashboard」「把实物抽象成图解」时。
+description: Build flat compositions (posters, data plates, world/character sheets, technical covers, MG frames, abstract exercises) from a fixed procedure instead of taste. Use when a canvas needs one dominant focal element, a repeated order, and exactly one controlled break; when a render looks flat or has no focal point, reads as a dashboard, or looks like an illustration rather than a composition; when turning a photo or a concrete object into geometric form; when choosing colors by area rather than by name.
 ---
 
-# 工业感构成：让一张图看起来像被仪器记录过
+# Composition
 
-结论先行：**工业感不是把界面画出来，也不是堆网格。是一条公式：有机的肌理 × 测量的语法 × 黑白的层次。** 三者缺一个就塌——只有肌理是插画，只有网格是工程图，只有黑白是海报。
+Deterministic procedure for flat graphic composition. Follow the steps in order; each step has a pass/fail check. Do not add elements that no step asks for.
 
 ---
 
-## 0. 先定靶：三种成品，手法不同
+## 0. Inputs
 
-| 靶子 | 长什么样 | 主用哪层 |
+Before drawing, fix these four values. If the brief does not supply them, choose and record them.
+
+| Field | Meaning | Default |
 |---|---|---|
-| **数据/仪器图** | 像一张科研图纸、田野记录、体检报告 | 测量语法为主，点线面撑密度 |
-| **抽象构成** | 像一幅冷抽象画，情绪明确 | 情绪层为主，点线面为骨 |
-| **MG 动态拼贴** | 黑白、快切、图形反复重组 | 测量语法 + 重组节奏 |
+| `focus` | exactly one noun the viewer sees first | required |
+| `order` | the repeat unit that fills the ground | grid / stripe / dot matrix / concentric |
+| `break` | the single disruption applied to `order` | one of the operators in §5 |
+| `palette` | dominant / secondary / accent, by area | see §4 |
 
-先写一句话：**这张图是谁在记录什么？** 写不出「谁、记录什么、为什么记录」，就先别开画——会画成装饰。
-
----
-
-## 1. 测量语法：让人以为这是仪器界面
-
-工业感的全部来源是四个字：**有人在测**。把下面这些当成仪器的默认零件，而不是装饰。
-
-**必备零件**
-- **点阵网格**：细、低对比、铺满或只铺局部（局部更有"扫描区"感）。
-- **十字准线 + 大圆轨道**：一条竖线贯穿、一条极细的大圆弧扫过画面，比任何特效都像仪器。
-- **刻度与单位**：边缘一小段短线刻度 + `mm` `Hz` `F12` 这类短标注，不必有真含义，但**编号要连得上**（F10→F12→F13→F43 跳号也行，别从 A 跳到 Z 又回到 B）。
-- **引出线（leader line）**：从某个图形局部拉一条细线到角落的文字标签，端点用小十字或小圆点。这是"标注"和"绘图"的分界线。
-- **micro type**：5–8px 的小字块、编号、坐标、`zoom 100%`、`layers`、`overdose` 这种像参数又像诗的词。
-- **虚线框 / 局部取样框**：框住一块区域，暗示"这一段被单独看过"。
-- **半调网点块（halftone）**：一小块灰网点矩形做局部底，用来压住手绘肌理。
-
-**排布规则**
-1. 网格和准线永远**低于**主体一个对比层：能看见，但不会先看到。
-2. 一张图只留 **1 条主准线 + 1 条主弧**，多了就乱。
-3. 标注密度随离主体远近递减：主体周围密，边角稀。
-4. 大字（标题）当作**图形**处理：被几何块遮一部分、被切一刀、用正负反转切换，别让人一眼读完。
-
-**正负反转**：同一个形，黑底白线切成白底黑块，或反过来。切换点放在节拍上，比换构图有效。
+Rule: `focus` is one element. If you cannot name it in one noun, the canvas has no focus.
 
 ---
 
-## 2. 点线面构成：撑起信息密度
+## 1. Flatness diagnosis
 
-点线面不是"画三种元素"，是**三种控制视觉的手段**。
+A render reads as flat when contrast budget is distributed evenly — no element owns more contrast than any other.
 
-### 点
-- **点的线化**：不画线，让点排成一条轨迹，人眼自动连线。星座图就是现成的例子。大小不同的点按顺序连，线感更强。
-- **大点控小点**：一组小点的方向被旁边的大点"吸"过去。想让视线往哪走，就在哪放一个大点。
-- **点成面**：点的密度够高就是面；密度渐变 = 虚实。
-- **虚点**：用记忆性/断续的点暗示线，比实线"弱"，适合当背景层。
+Detect: rank all elements by (area × value-contrast × saturation). If the top two are within ~15% of each other, the canvas is flat.
 
-### 线
-- **粗细 = 层次**：细线 + 粗线结合立刻出层次；再加一条更细的，层次更明显。**层次感是线宽差做出来的，不是堆元素堆出来的。**
-- **曲线 = 动词**：要动感、生命力、跳跃，用曲线；要冷静、精确，用直线。细而抖的短线 = 神经介质/快速传播。
-- **重叠与变色**：两条线交叉时改一条的颜色或透明度，会出现"光栅卡闪动"的虚像感——波普的做法，深浅变化成虚像。
-
-### 面
-- 面的边缘**实 vs 虚**决定"具体化程度"：实边 = 确定的东西，虚边/羽化 = 推测的东西。
-- 半调网点是"面的中间态"：介于实色和空白之间，最适合做取样块。
-
-### 从实物到数据图（整套方法的核心）
-拿年轮举例：
-1. 取实物的一块肌理（年轮 = 一堆同心弧 + 手绘排线）。
-2. 把它**当符号看**：年轮就是圆 + 线。
-3. 换个尺度重画：年轮线 → 山坡等高线；一个圆 → 生命起源；同心圆 → 轨道。
-4. 叠上测量语法：F 编号、引出线、刻度、点阵数字、虚线取样框。
-5. 结果是"既是一幅画，又是一个数据表达，还是一个思维"——三者同时成立，工业感就有了。
-
-**可复用的一句话**：先找到那个"圆"（母题），再给它套上标注，而不是先画标注再找东西填。
+Fix: multiply the intended focus's contrast by 2–3 and multiply every other element's by 0.4–0.6. Do not raise the focus by adding new elements; lower the rest.
 
 ---
 
-## 3. 情绪层：决定这套东西是冷的还是活的
+## 2. Primitive roles
 
-四步：**提取图形 → 加入情绪 → 选择图形 → 优化画面**。顺序可打乱，情绪先行也行。
+Assign each primitive a job. A primitive without a job is decoration — delete it.
 
-### 3.1 提取图形
-从具体物里抠出可复用的基本形：电话 → 听筒的弧 + 拨号盘的圆。碎玻璃 → 三角 + 磨砂粒。
+**Point**
+- Smallest element is read first; it is a free focal anchor.
+- Large points read blunt, small points read sharp — this changes the whole silhouette's temper.
+- Points converging read as a line; spacing controls line strength.
+- Negative space reads as a point when everything around it is filled.
+- A large point pulls nearby small points toward it (direction control).
 
-### 3.2 加入情绪
-同一个骨架，情绪换一下气质全变：
-- **情绪低**：镂空圆孔、灰白、无饱和、孔洞感 → 冷、空、病。
-- **情绪高**：彩色球、高饱和、圆润 → 甜、热、活。
-判断法：问"这个形状此刻是**空的洞**，还是**填满的球**"。同一组圆，镂空就是抑郁，填色就是充盈。
+**Line**
+- A line drags the eye along its direction. To steer gaze, draw a line from the target outward.
+- Line weight is the cheapest layer separator: thick + thin adjacent reads as two depths.
+- Curves read organic/flowing; straight lines read ordered/industrial. Pick deliberately.
+- Line character sets the mood: fine jitter = neural impulse, long horizontal = recorder trace, even arcs = sonar sweep.
 
-### 3.3 选择图形
-同一个形做成不同方向/不同变体（转 30°、拉长、切一半、只留轮廓），方向本身就是变量。别只做一个然后复制。
-
-### 3.4 优化画面
-- 半调网点做底：让平涂有"印刷/材料"感。
-- 圆角 / 沙化边缘：把硬角磨掉，形状"圆一点"就柔。
-- 光晕 / 晕染：局部色光，制造注意力焦点。
-- 手刷一笔色：保留一个明显"人做的"痕迹，别全交给几何。
-
-**抽象构成的自检**：把最终图放远看，如果只剩"好看的点线面"而没有情绪，回到 3.2 重选色和质地。
+**Plane**
+- A plane carries weight. Before placing anything on it, decide its role: ground, middle, or subject.
+- Figure/ground relations (eight, from two equal circles): separate, touch, overlap, pass through, merge, bite a piece, overlap-only, coincide. Most stuck compositions use only `overlap`.
 
 ---
 
-## 4. 组合配方：把三层叠起来
+## 3. Order → anomaly → break
 
-**标准叠法（自下而上）**
-1. 底：黑或近黑（工业感）／米白或纸色（图纸感）。
-2. 网格 + 准线 + 大弧（低对比，占 10% 视觉重量）。
-3. 主体肌理：手绘排线、等高线、年轮、碎形（占 40%）。
-4. 点线面调密度：大点定视线、细线连关系、粗线压重心（占 25%）。
-5. 测量语法：F 编号、引出线、刻度、取样框、micro type（占 15%）。
-6. 情绪点：一处高饱和/光晕/彩色球，或反过来一处纯空洞（占 10%）。
-7. 大标题当图形：遮挡、切碎、正负反转。
+Apply in this order. Reversing it produces noise, not composition.
 
-**三种成品的参数差异**
+1. **Repeat** — fill the ground with one identical unit. Target 3–8% contrast against ground.
+2. **Anomaly** — insert exactly one unit that differs. One anomaly per canvas.
+3. **Break** — collapse the order locally: offset, tear, cut, shatter.
 
-| | 底 | 主体 | 情绪点 | 文字 |
-|---|---|---|---|---|
-| 数据/仪器图 | 黑或纸白 | 等高线/年轮/轨迹 | 几乎没有，最多一处暖色 | 小、密、像标注 |
-| 抽象构成 | 平涂色（低饱和） | 几何变体 + 网点 | 一处强饱和 | 可无字，或一行小字 |
-| MG 拼贴 | 纯黑 | 碎形 + 几何线 | 正负反转的瞬间 | 大字被遮 |
-
-**共同的禁区**
-- 不要画成真的 dashboard：不要卡片、不要圆角阴影、不要"插件式"布局。
-- 不要让网格成为主体：网格只是纸。
-- 不要给每个元素都加标注：标注是稀缺资源，越少越像真的。
-- 不要用高饱和大色块：工业感靠黑白灰的层次，颜色只留一个点。
+Constraints on `break`:
+- Must follow an existing axis, angle, or density of `order`.
+- After the break the canvas must still read as one image (shared ground, shared grid, shared palette).
+- One break only. Two breaks read as chaos.
 
 ---
 
-## 5. 动态（MG）要点
+## 4. Color: decide area first
 
-- **一条线索贯穿**：同一个弧/同一个碎形被反复重组，每次换构图中心。整支片子只让几条线在变。
-- **遮罩滑切**：几何块横向扫过，露出下一层。比淡入淡出"硬"。
-- **文字做图层**：大字被前景块压住一半，露出的部分才是信息。
-- **正负反转当转场**：黑底白线 ↔ 白底黑块，一帧切换。
-- **节拍**：20 秒的片子可以塞 12–20 个构图，每 1–2 秒换一次重心，但母题不变。
+Color is an area assignment, not a palette selection.
+
+### Area budget
+
+| Slot | Share of canvas |
+|---|---|
+| dominant | 0.65–0.75 |
+| secondary | 0.15–0.25 |
+| accent | ≤ 0.10 |
+
+Check: measure accent area; if > 10% of canvas, reduce it.
+
+### Separation
+
+Adjacent high-chroma colors need a value separator (black or white stroke/band). Without it they cancel each other; with it both read brighter.
+
+### Saturation strategy — pick exactly one
+
+| Strategy | Rule |
+|---|---|
+| single-hue ramp | one hue, 3–4 steps of value, one near-white for breathing |
+| muted cluster | all hues pulled toward one gray, value range compressed, one darkest element anchors |
+| neutral field | large desaturated ground, one small saturated mark; the plainer the ground the louder the mark |
+
+Do not combine strategies.
+
+### Contrast pair
+
+At most one complementary pair (e.g. blue ground + small warm accent). A second pair competes with the first.
+
+### Background decides the pop
+
+Same subject on two different grounds changes which element reads as focal. Choose ground value first, then assign accent.
+
+### Grayscale gate
+
+Convert the finished canvas to grayscale. The focus must still be the highest-value-contrast element. If the focus disappears in grayscale, the composition is leaning on hue instead of value — rebalance values.
+
+Corollary — **never encode information in hue alone**. Measured on `#c8f52a` on `#f5f2e9`: luma 208 vs 242, a 14% gap. That accent survives on screen but vanishes in print, at small size, and for color-blind viewers. Any state carried by a bright accent needs a second channel: shape, position, stroke weight, or a label. Position is the cheapest second channel.
 
 ---
 
-## 6. 验收清单（发布前逐条过）
+## 5. Decomposition: extraction, not tracing
 
-- [ ] 能一句话说清「谁在记录什么」。
-- [ ] 遮住所有文字，画面仍有信息结构（不是靠字撑）。
-- [ ] 有且只有一条主准线、一条主弧。
-- [ ] 线宽至少三档（粗/中/细），层次靠线宽差，不靠元素数量。
-- [ ] 标注不超过画面 15%，且编号能连上。
-- [ ] 有一个母题（那个"圆"）被反复用到。
-- [ ] 颜色不超过一处（黑白灰之外）。
-- [ ] 有一处明显的"人做的"痕迹，或一处明显的"仪器做的"痕迹——最好各一。
-- [ ] 缩小到 30% 看，主体还站得住。
-- [ ] 没有 dashboard 的痕迹（卡片/阴影/组件）。
+Tracing an outline produces an illustration. Extraction produces a composition.
 
----
+**Never reproduce a silhouette. Extract 2–3 primitives and recompose.**
 
-## 7. 落地载体
+### Extraction axes
 
-| 要什么 | 用什么 | 注意 |
+Read the source along all four; note what each yields.
+
+| Axis | Extract |
+|---|---|
+| form | 5–6 primitives (circle, triangle, rect, half-circle, arc, fan) |
+| color | up to 5 colors with approximate area shares |
+| material | hard / soft / transparent / rough — maps to texture or fill treatment |
+| space | positive vs negative shape, which one carries the figure |
+
+Also extract 2 **trends** (e.g. wrapping inward, radiating outward). Trends become the order in §3.
+
+### Pipeline
+
+```
+1 anchor   → pick the single most interesting region of the source
+2 extract  → primitives + colors + trends (axes above)
+3 constrain→ declare a fixed scope (e.g. "flat only", "top view only",
+             "decorative only") so the variants stay comparable
+4 recompose→ apply one operator from the table below
+5 value    → resolve black/white/negative space; this is the composition step
+6 gate     → seven checks below; on fail, return to any earlier step
+```
+
+Seven gates:
+1. source still identifiable
+2. extraction is minimal (no redundant shapes)
+3. every cut has a stated reason
+4. recomposition forms a new order, not a pile
+5. figure/ground still reads
+6. focus survives grayscale
+7. one break, not two
+
+### Recombination operators
+
+Each operator is a variable swap. Combinations are legal; use one per variant.
+
+| # | Operator | Transformation |
 |---|---|---|
-| 静态海报/封面 | SVG 手写 或 HTML+CSS | 网格/准线用 `<line>` + `stroke-dasharray`；网点用 `<pattern>` |
-| 生成式/每张不同 | Canvas 或 SVG + JS 随机种子 | 先固定母题，再随机标注位置 |
-| 动态 MG | AE 或 CSS 动画 | 正负反转用两层同形叠放切换 |
-| 快速验证构图 | 先黑白灰三色线稿 | 别上色，黑白定不下来就是构图没成 |
+| 1 | flatten | outer contour + internal division, all volume → flat |
+| 2 | depth offset | keep divisions, separate layers by value steps |
+| 3 | structure swap | change view (e.g. top), keep only 2 primitives, re-place blocks |
+| 4 | puzzle fill | change view, divide interior, fill each cell by a different rule |
+| 5 | depth push | keep source positions, order blocks front-to-back |
+| 6 | rotate & summarize | rotate source 90°, take contour, fill with another face's blocks |
+| 7 | subject/decor split | separate subject and ornament, set them at different depths |
+| 8 | interval stack | keep contour, stack blocks at the source's rhythm (e.g. gold-red-black) |
+| 9 | contour-preserving reflow | keep outer contour, rearrange blocks only |
 
-`assets/industrial-homework.html` 是一个零依赖、可离线打开的程序化示例（心电波 × 地震波 × 烈度圈 × 测量标注 × 正负反转），改 `SEED` 就换一张，可直接当起点；`assets/shot.png` 是它渲染出来的样子。它验证的是"公式能跑通"，不是"这张图好看"。
+Variables being swapped: **view** (front/top/side), **dimension** (flat/depth), **relation** (offset/stack/split/push), **fill rule** (puzzle/repeat/summarize).
+
+### The source dictates the cut
+
+Look for the source's own skeleton — symmetry axis, radial center, grid direction — and cut along it. A hand's contour implies fragmented edges; a flower's petals imply radial order. Cutting against the source's skeleton scatters the fragments.
+
+### Rigidity ramp
+
+When generating variants, walk this axis instead of guessing:
+`grid cut → concentric rings → mirrored halves → radial fan → gradient settle`
+Left is hard-edged; right is soft. Adjacent steps differ by one property only.
 
 ---
 
-## 8. 方法来源与边界
+## 6. Layer order
 
-这套方法由公开的平面构成教程、抽象构成练习和黑白 MG 作品的观察重写而成，逐条转成可执行步骤，不搬运原文、课件与工程文件。里面的参数（比例、线宽档位、节拍）是按实践调出来的，可以按你的媒介再调。
+Back to front, always this order.
 
-用的时候记住它解决的问题只有一个：**让画面显得有信息**。如果图本身没有要记录的东西，这套语法只会把空话包装得更像真的。
+| Layer | Content | Contrast |
+|---|---|---|
+| ground | flat color, grid, large shape, stripes | 3–8% |
+| middle | geometric blocks, sample frames, waveforms, data shapes | 20–40% |
+| front | focus, large type, annotations, leaders | 90–100% |
+
+Rules:
+- Frame inside frame creates depth; large-inside-small alone stays flat.
+- Three layers must interlock (type over ground, plane over type).
+- Every middle-layer element needs a stated reason (a frame exists because a region was sampled; a mask exists because order was broken). Unjustified middle elements read as pasted-on.
+
+---
+
+## 7. Instrument / data part library
+
+Use only as many as the layer table allows. Every part belongs to `order` or `middle`.
+
+| Part | Spec |
+|---|---|
+| dot grid | 1px dots, 12–20px pitch, ≤8% contrast |
+| crosshair + one arc | one primary axis, one primary arc, no more |
+| edge ticks | short ticks + unit label (`mm`, `Hz`), numbered consecutively |
+| leader line | from a feature to a corner label, terminated by a small dot or cross |
+| micro type | 7–9px monospace blocks, coordinates, `zoom 100%`, revision ids |
+| dashed sample frame | signals "this region was inspected separately" |
+| halftone patch | small dot-screen rectangle used to sit a photo/texture down |
+
+Placement: grid and axes always one contrast step below the subject; annotation density decreases with distance from subject; empty margins are correct, do not fill them.
+
+---
+
+## 8. Gates (run before delivering)
+
+All must pass.
+
+1. **Squint** — count remaining blobs. > 3 → no focus.
+2. **10% scale** — first readable element equals `focus`.
+3. **Hide the focus** — does the ground still form a complete image? If not, it is decoration, not ground.
+4. **Count high-contrast elements** — > 2 → competition.
+5. **Justify every mask/cut/block** — name the order it belongs to, or delete it.
+6. **Grayscale** — focus survives.
+7. **One break** — count breaks; must be 1.
+
+---
+
+## 9. Failure modes → fixes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| no focus | even contrast budget | pick `focus`, halve everything else |
+| flat | no layer separation | split into ground/middle/front at 5/30/95% |
+| mask looks pasted on | belongs to no order | make it an anomaly in the repeat, or cut along an existing axis |
+| reads as illustration | silhouette traced | extract 2–3 primitives, recompose |
+| reads as dashboard | parts only, no subject | demote all parts to middle, give focus 50–60% |
+| muddy colors | low-value ground + high-chroma accents | raise ground value or drop accents |
+| chaos | more than one break | remove breaks until 1 |
+
+---
+
+## 10. Execution order
+
+1. Write the four inputs (§0).
+2. Build ground at 3–8% contrast.
+3. Place focus at 50–60% area, full contrast.
+4. Add one anomaly.
+5. Apply one break along an existing axis.
+6. Add middle layer with stated reasons.
+7. Annotate: leaders, ticks, micro type — density decays outward.
+8. Run §8 gates. On fail, return to the step that owns the cause; do not add elements.
