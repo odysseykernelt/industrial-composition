@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>電話 / TELEPHONE</title>
+<style>
+  html,body{margin:0;height:100%;background:#cfcabd;display:flex;align-items:center;justify-content:center}
+  canvas{display:block;width:min(100vw,calc(100vh*0.7273));height:auto}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const W=1600,H=2200;
+const c=document.getElementById('c');
+const dpr=Math.min(window.devicePixelRatio||1,2);
+c.width=W*dpr;c.height=H*dpr;
+const ctx=c.getContext('2d');ctx.scale(dpr,dpr);
+
+const PAPER='#f6f3e9', PAPER2='#ece6d7', PAPER3='#d8cfb8';
+const INK='#191917', INK2='#3a3933', INK3='#6e6b60';
+const GREY='#8d8a7e', GREY2='#b5b1a3';
+const RED='#e13a22';
+
+let seed=20261208;
+const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;};
+
+function txt(s,x,y,col,size,align='left',w='400',fam='"Helvetica Neue",Helvetica,Arial,sans-serif'){
+  ctx.fillStyle=col;ctx.textAlign=align;ctx.textBaseline='alphabetic';
+  ctx.font=`${w} ${size}px ${fam}`;ctx.fillText(s,x,y);
+}
+
+// ── ground ─────────────────────────────────────
+ctx.fillStyle=PAPER;ctx.fillRect(0,0,W,H);
+ctx.fillStyle='rgba(25,25,23,.05)';
+for(let y=0;y<H;y+=7)for(let x=0;x<W;x+=7){
+  if((x*5+y*11)%19<2)ctx.fillRect(x,y,1.6,1.6);
+}
+ctx.fillStyle=PAPER2;ctx.fillRect(0,0,W,118);
+ctx.fillStyle=PAPER3;ctx.fillRect(0,116,W,4);
+
+// ── display: 電話 vertical, cut by the phone ──
+ctx.fillStyle=INK;
+ctx.textAlign='center';ctx.textBaseline='alphabetic';
+ctx.font='900 500px "SimHei","Microsoft YaHei","Heiti SC",sans-serif';
+const GX=470;
+ctx.fillText('電', GX, 470+500*0.80);
+ctx.fillText('話', GX, 1080+500*0.80);
+
+// ink mottle
+ctx.save();
+ctx.globalCompositeOperation='destination-out';
+for(let i=0;i<200;i++){
+  ctx.globalAlpha=0.07+rnd()*0.16;
+  ctx.beginPath();ctx.arc(GX-270+rnd()*540, 180+rnd()*1500, 1+rnd()*5,0,7);ctx.fill();
+}
+ctx.restore();ctx.globalAlpha=1;
+
+// ── the phone, rebuilt from geometry ──────────
+const PX=1030, PY=1330, ROT=-0.10;
+ctx.save();
+ctx.translate(PX,PY);ctx.rotate(ROT);
+
+
+
+// 1 base slab
+ctx.fillStyle=INK2;
+rr(-330, 90, 660, 330, 26); ctx.fill();
+// 2 base top face (lighter)
+ctx.fillStyle=GREY;
+rr(-270, 40, 540, 150, 16); ctx.fill();
+// 3 body: half disc
+ctx.fillStyle=INK;
+ctx.beginPath();ctx.arc(0,-60,250,Math.PI,0);ctx.closePath();ctx.fill();
+// 4 dial outer
+ctx.fillStyle=GREY2;
+ctx.beginPath();ctx.arc(0,-60,168,0,7);ctx.fill();
+// 5 dial inner
+ctx.fillStyle=PAPER;
+ctx.beginPath();ctx.arc(0,-60,96,0,7);ctx.fill();
+// 6 finger stop + hub
+ctx.fillStyle=INK;
+ctx.beginPath();ctx.arc(0,-60,32,0,7);ctx.fill();
+// 7 holes: disc with a short tail, eight of them
+for(let i=0;i<8;i++){
+  const a=-Math.PI*0.92 + i*(Math.PI*1.72/7);
+  const hx=Math.cos(a)*132, hy=-60+Math.sin(a)*132;
+  ctx.fillStyle=i===0?RED:INK2;
+  ctx.beginPath();ctx.arc(hx,hy,17,0,7);ctx.fill();
+  ctx.strokeStyle=i===0?RED:INK2;ctx.lineWidth=7;ctx.lineCap='round';
+  ctx.beginPath();
+  ctx.moveTo(hx+Math.cos(a)*14, hy+Math.sin(a)*14);
+  ctx.lineTo(hx+Math.cos(a)*40, hy+Math.sin(a)*40);
+  ctx.stroke();
+}
+// 8 handset: a bowed stroke with two pads
+ctx.strokeStyle=INK;ctx.lineCap='round';ctx.lineWidth=44;
+ctx.beginPath();
+ctx.moveTo(-300,-250);
+ctx.quadraticCurveTo(0,-350,300,-250);
+ctx.stroke();
+ctx.fillStyle=INK;
+ctx.beginPath();ctx.ellipse(-300,-250,86,104,0.18,0,7);ctx.fill();
+ctx.beginPath();ctx.ellipse( 300,-250,86,104,-0.18,0,7);ctx.fill();
+// 9 handset cradle posts
+ctx.fillStyle=INK;
+ctx.fillRect(-52,-250,104,120);
+// 10 one red band on the handset
+ctx.fillStyle=RED;
+ctx.beginPath();ctx.ellipse(0,-330,54,30,0,0,7);ctx.fill();
+
+ctx.restore();
+
+// ── cord: spiral, not a curve ─────────────────
+ctx.save();
+ctx.strokeStyle=INK;ctx.lineWidth=2.6;ctx.lineCap='round';
+const pts=[];
+for(let i=0;i<=200;i++){
+  const t=i/200;
+  const bx=1410-190*Math.sin(t*1.9);
+  const by=1080+t*900;
+  const w=26*Math.sin(t*Math.PI*11)*(0.4+t*0.8);
+  pts.push([bx+w, by]);
+}
+ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();
+ctx.restore();
+
+// ── type on the edge ─────────────────────────
+txt('TELEPHONE  /  AN OBJECT THAT SITS BETWEEN TWO PEOPLE', 72, 72, INK, 15, 'left','700');
+txt('一个把两个人隔开的物件', 72, 94, INK3, 12);
+
+txt('■ eight holes, each with a tail', 72, 2036, INK3, 12);
+txt('■ body: one half disc on one slab', 72, 2058, INK3, 12);
+txt('■ handset: one bowed stroke, two pads', 72, 2080, INK3, 12);
+
+txt('1906 — 2026', W-72, 2036, INK, 13, 'right','700');
+txt('dial tone: 350 + 440 Hz', W-72, 2058, INK3, 11, 'right');
+txt('№ 01', W-72, 72, RED, 14, 'right','700');
+
+function rr(x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.closePath();
+}
+</script>
+</body>
+</html>

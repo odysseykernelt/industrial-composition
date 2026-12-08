@@ -8,26 +8,35 @@ One focal element, one repeated order, one controlled break — then color assig
 
 `SKILL.md` is a deterministic procedure an agent can execute:
 
-- **§0 Inputs** — fix `focus` / `order` / `break` / `palette` before drawing
-- **§1 Flatness diagnosis** — rank elements by contrast; flat means the top two are within 15%
-- **§2 Primitive roles** — what a point, a line, a plane is allowed to do
-- **§3 Order → anomaly → break** — repeat first, one anomaly, one break along an existing axis
-- **§4 Color by area** — dominant 65–75 / secondary 15–25 / accent ≤10, one complementary pair, grayscale gate
-- **§5 Decomposition** — extract 2–3 primitives, never trace a silhouette; nine recombination operators; five-step pipeline with loopback
-- **§6 Layer order** — ground / middle / front at fixed contrast bands
-- **§7 Part library** — instrument and data parts with specs
-- **§8 Gates** — seven pass/fail checks before delivery
+- **§0 Four inputs** — fix `focus` / `order` / `break` / `palette` before drawing
+- **§1 Flatness diagnosis** — name the failure first; fix in order
+- **§2 Two ways to build tension** — A1 negative-space collision, A2 full-bleed montage, or B order → anomaly → break
+- **§2.5 Six layout skeletons** — centre / mirror / diagonal / curve / triangle / golden
+- **§3 Color: clean ground, fluorescent mark, bloom** — three families, a ladder, and a screenshot gate
+- **§4 Form density** — any mass above 25% is built from parts (halftone / matrix / swarm)
+- **§5 Hand, not generator** — jitter, variants, one justified mistake
+- **§6 Type as image** — type is a mass, not a headline; alignment follows the form
+- **§7 Layer order** — five layers, each may occlude the one behind
+- **§8 Gates** — fourteen pass/fail checks before delivery
 - **§9 Failure modes** — symptom → cause → fix table
+- **§10 Checklist** — four pre-draw checks plus the same fourteen gates, in delivery order
+- **§11 Four starting points** — P1 acute pierce, P2 industrial montage, P3 pure type with a fold, P4 constructivist pure
+- **§12 Decomposition** — four-axis extraction table → one operator → series rule
 
 ## Examples
 
-Two renders from the same procedure, inverse palettes. Both are single-file canvas, no dependencies.
+Six programmatic renders from the same procedure. Every `.html` is self-contained (one file, seeded, no external assets); every `.png` is its screenshot.
 
-| Dark | Light |
+| File | What it shows |
 |---|---|
-| ![dark](assets/neural.png) | ![light](assets/neural-light.png) |
+| `neural` | dark plate — clean ground, dot-field structure, one fluorescent mark |
+| `neural-light` | the same skeleton on a light ground — the material swap, not a new composition |
+| `generative` | two composition paradigms side by side |
+| `build` | a second pair of paradigms, denser structure |
+| `phone` | one object as a vertical composition |
+| `phone-study` | the same object decomposed into primitives and rebuilt |
 
-`assets/neural.html` and `assets/neural-light.html` are the generators; `assets/industrial-homework.html` is the black-and-white demo.
+![build](assets/build.png)
 
 ## Use
 

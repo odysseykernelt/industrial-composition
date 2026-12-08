@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GENERATIVE / TWO PARADIGMS</title>
+<style>
+  html,body{margin:0;height:100%;background:#ddd9cc;display:flex;align-items:center;justify-content:center}
+  canvas{display:block;width:min(100vw,calc(100vh*1.7778));height:auto}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const W=1600, H=900;
+const c=document.getElementById('c');
+const dpr=Math.min(window.devicePixelRatio||1,2);
+c.width=W*dpr; c.height=H*dpr;
+const ctx=c.getContext('2d');
+ctx.scale(dpr,dpr);
+
+const PAPER='#f5f2e9', INK='#141414', GRAY='#6d6d63', LIGHT='#b9b7aa';
+const ORANGE='#f4521c', LIME='#c8f52a';
+
+let seed=20261208;
+const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff;};
+const randn=()=>{let u=0,v=0;while(u===0)u=rnd();while(v===0)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+
+function txt(s,x,y,col=GRAY,size=10,align='left',w='400',family='ui-monospace,"SF Mono",Menlo,Consolas,monospace'){
+  ctx.fillStyle=col; ctx.textAlign=align; ctx.textBaseline='alphabetic';
+  ctx.font=`${w} ${size}px ${family}`;
+  ctx.fillText(s,x,y);
+}
+function line(x1,y1,x2,y2,col,w=1,dash=[]){
+  ctx.beginPath(); ctx.setLineDash(dash); ctx.strokeStyle=col; ctx.lineWidth=w;
+  ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.setLineDash([]);
+}
+
+// ── paper ────────────────────────────────────
+ctx.fillStyle=PAPER; ctx.fillRect(0,0,W,H);
+ctx.fillStyle='rgba(20,20,20,.032)';
+for(let x=0;x<W;x+=7) for(let y=0;y<H;y+=7){
+  if((x*13+y*7)%11<2) ctx.fillRect(x,y,1,1);
+}
+
+// ── header ───────────────────────────────────
+ctx.fillStyle=INK; ctx.fillRect(0,0,W,5);
+txt('GENERATIVE  /  TWO PARADIGMS', 64, 66, INK, 16, 'left', '700');
+txt('one canvas, two ways to arrive at the same right edge', 64, 90, GRAY, 10);
+line(64,108,W-64,108,'rgba(20,20,20,.30)',1.2);
+txt('FIG. 01', W-64, 66, GRAY, 10, 'right');
+txt('2026', W-64, 90, GRAY, 10, 'right');
+
+// ── shared target shape (a ring + core) ──────
+const target=[];
+for(let i=0;i<430;i++){
+  const a=rnd()*Math.PI*2;
+  const r=i<330 ? 62+randn()*3 : rnd()*40;
+  target.push({x:Math.cos(a)*r, y:Math.sin(a)*r});
+}
+
+// ══ DIFFUSION (top) ══════════════════════════
+const D={x0:94, y0:144, cell:262, gap:26, n:5};
+const dSig=[96,62,34,14,3.5];
+const dLab=['t=0','t=.2','t=.5','t=.8','t=T'];
+
+txt('DIFFUSION', D.x0, 138, ORANGE, 11, 'left', '700');
+txt('parallel · global · continuous', D.x0+96, 138, GRAY, 9);
+
+for(let f=0;f<D.n;f++){
+  const fx=D.x0+f*(D.cell+D.gap), fy=D.y0;
+  // frame
+  ctx.strokeStyle='rgba(20,20,20,.18)'; ctx.lineWidth=.8;
+  ctx.strokeRect(fx+.5,fy+.5,D.cell,D.cell);
+  // corner ticks
+  ctx.strokeStyle='rgba(20,20,20,.45)'; ctx.lineWidth=1;
+  const t=7;
+  [[0,0],[D.cell,0],[0,D.cell],[D.cell,D.cell]].forEach(([dx,dy])=>{
+    const sx=fx+dx, sy=fy+dy;
+    ctx.beginPath();
+    ctx.moveTo(sx+(dx?-t:t),sy); ctx.lineTo(sx,sy); ctx.lineTo(sx,sy+(dy?-t:t));
+    ctx.stroke();
+  });
+  // points
+  const cx=fx+D.cell/2, cy=fy+D.cell/2;
+  const s=dSig[f];
+  ctx.save();
+  ctx.beginPath(); ctx.rect(fx,fy,D.cell,D.cell); ctx.clip();
+  if(f===D.n-1){
+    // 终点：清晰的形状
+    ctx.strokeStyle=ORANGE; ctx.lineWidth=3.4;
+    ctx.beginPath(); ctx.arc(cx,cy,62,0,7); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx,cy,15,0,7);
+    ctx.fillStyle=ORANGE; ctx.fill();
+    ctx.strokeStyle='rgba(244,82,28,.30)'; ctx.lineWidth=1;
+    [40,48,56].forEach(r=>{ ctx.beginPath(); ctx.arc(cx,cy,r,0,7); ctx.stroke(); });
+  }else{
+    const a=.82 - .14*f;
+    target.forEach((p)=>{
+      const nx=p.x+randn()*s, ny=p.y+randn()*s;
+      ctx.fillStyle=`rgba(244,82,28,${a})`;
+      ctx.beginPath(); ctx.arc(cx+nx,cy+ny, s>40?1.3:1.8, 0, 7); ctx.fill();
+    });
+  }
+  ctx.restore();
+  // label
+  txt(dLab[f], fx, fy+D.cell+18, GRAY, 9);
+  txt('σ '+(dSig[f].toFixed(1)), fx+D.cell, fy+D.cell+18, 'rgba(20,20,20,.42)', 9, 'right');
+}
+
+// ══ TIMELINE with break ══════════════════════
+const TY=452, BX=820;
+line(64,TY,BX-14,TY,'rgba(20,20,20,.55)',1.6);
+line(BX+14,TY+14,W-64,TY+14,'rgba(20,20,20,.55)',1.6);
+for(let i=0;i<=16;i++){
+  const x=64+i*(W-128)/16;
+  if(Math.abs(x-BX)<20) continue;
+  const yy = x>BX ? TY+14 : TY;
+  line(x,yy-4,x,yy+4,'rgba(20,20,20,.28)',.7);
+}
+txt('t  →', 64, TY-12, GRAY, 9);
+txt('offset 14px', BX+22, TY+30, LIGHT, 8);
+txt('PARALLEL', BX-30, TY+26, ORANGE, 9, 'right', '700');
+txt('SEQUENTIAL', BX+20, TY+26, '#7a9a12', 9, 'left', '700');
+
+// ══ AUTOREGRESSIVE (bottom) ══════════════════
+const A={x0:112, y0:580, cell:94, gap:10, n:9};
+txt('AUTOREGRESSIVE', A.x0, 556, '#7a9a12', 11, 'left', '700');
+txt('sequential · causal · discrete', A.x0+146, 556, GRAY, 9);
+
+const tokens=['·','◆','▲','■','●','◇','△','□','○'];
+for(let i=0;i<A.n;i++){
+  const ax=A.x0+i*(A.cell+A.gap), ay=A.y0;
+  const done = i<6;
+  const cur  = i===6;
+  // box
+  ctx.strokeStyle = cur ? LIME : (done?'rgba(20,20,20,.55)':'rgba(20,20,20,.16)');
+  ctx.lineWidth = cur ? 2.4 : .9;
+  ctx.strokeRect(ax+.5,ay+.5,A.cell,A.cell);
+  if(cur){ ctx.fillStyle='rgba(200,245,42,.22)'; ctx.fillRect(ax,ay,A.cell,A.cell); }
+  // token symbol: same slots, different glyphs, state by treatment
+  const scx=ax+A.cell/2, scy=ay+A.cell/2;
+  ctx.save();
+  ctx.translate(scx,scy);
+  ctx.font='600 34px ui-monospace,"SF Mono",Menlo,monospace';
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  if(done){
+    ctx.fillStyle='rgba(20,20,20,.90)';
+    ctx.fillText(tokens[i],0,2);
+  }else if(cur){
+    // 当前：荧光绿描边空心，表示正在落地
+    ctx.lineWidth=2.4;
+    ctx.strokeStyle='#7a9a12';
+    ctx.strokeText(tokens[i],0,2);
+  }else{
+    ctx.fillStyle='rgba(20,20,20,.16)';
+    ctx.fillText(tokens[i],0,2);
+  }
+  ctx.restore();
+  // prob bar
+  const pw = done? 26+rnd()*40 : (cur? 20 : 8+rnd()*8);
+  ctx.fillStyle = cur?'rgba(200,245,42,.55)':'rgba(20,20,20,.22)';
+  ctx.fillRect(ax, ay+A.cell+11, pw, 7);
+  txt(done?'p=.9'+(1+i%9):(cur?'p=.61':'p=.0'+(1+i)), ax, ay+A.cell+32, done?INK:LIGHT, 8.5);
+  // arrow
+  if(i<A.n-1){
+    const x1=ax+A.cell+3, x2=ax+A.cell+A.gap-3, yy=ay+A.cell/2;
+    line(x1,yy,x2,yy,'rgba(20,20,20,.30)',.9);
+    ctx.beginPath(); ctx.moveTo(x2,yy); ctx.lineTo(x2-5,yy-3.2); ctx.lineTo(x2-5,yy+3.2);
+    ctx.closePath(); ctx.fillStyle='rgba(20,20,20,.35)'; ctx.fill();
+  }
+}
+
+// 右侧注释（向外衰减）
+const NX=A.x0+A.n*(A.cell+A.gap)+52;
+txt('same axis, different clock', NX, A.y0+26, INK, 9.5);
+txt('diffusion advances a field;', NX, A.y0+48, GRAY, 8.5);
+txt('autoregression advances a position.', NX, A.y0+64, GRAY, 8.5);
+line(NX, A.y0+76, NX+168, A.y0+76, 'rgba(20,20,20,.18)', .8);
+txt('left edge = no information', NX, A.y0+94, LIGHT, 8);
+txt('right edge = committed output', NX, A.y0+110, LIGHT, 8);
+
+// 当前预测的提示
+ctx.beginPath();
+ctx.moveTo(A.x0+6*(A.cell+A.gap)+A.cell/2, A.y0-18);
+ctx.lineTo(A.x0+6*(A.cell+A.gap)+A.cell/2, A.y0-6);
+ctx.strokeStyle='rgba(20,20,20,.45)'; ctx.lineWidth=1; ctx.stroke();
+txt('next token', A.x0+6*(A.cell+A.gap)+A.cell/2, A.y0-26, INK, 8.5, 'center');
+
+// ══ divider ══════════════════════════════════
+
+
+// ══ footer ═══════════════════════════════════
+line(64,782,W-64,782,'rgba(20,20,20,.30)',1.2);
+const cols=[
+  ['DIFFUSION','whole field at once','noise → signal, all steps','continuous σ'],
+  ['AUTOREGRESSIVE','one token at a time','left → right, each step','discrete p']
+];
+const cw=(W-128)/2;
+cols.forEach((col,i)=>{
+  const x=64+i*cw;
+  txt(col[0], x, 814, i? '#7a9a12':ORANGE, 10, 'left','700');
+  txt(col[1], x+96, 814, GRAY, 9);
+  txt(col[2], x, 834, GRAY, 9);
+  txt(col[3], x, 854, LIGHT, 9);
+});
+
+// legend
+ctx.fillStyle=ORANGE; ctx.fillRect(W-64-150, 120, 10, 10);
+txt('diffusion', W-64-134, 129, GRAY, 8.5);
+ctx.fillStyle=LIME; ctx.fillRect(W-64-70, 120, 10, 10);
+txt('autoregressive', W-64-54, 129, GRAY, 8.5);
+</script>
+</body>
+</html>
