@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh" >
+<head>
+<meta charset="utf-8">
+<title>industrial-composition · demo</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0c0e; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { display: block; width: min(100vw, calc(100vh * 1.5)); height: auto; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const SEED = 11;
+const c = document.getElementById('c');
+const W = 1200, H = 800;
+let rng = mulberry32(SEED);
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+const dpr = Math.min(window.devicePixelRatio || 1, 2);
+c.width = W * dpr; c.height = H * dpr;
+const ctx = c.getContext('2d');
+ctx.scale(dpr, dpr);
+
+const INK = '#e8e6e1', GRAY = '#6b6b6b', DIM = '#4d4e56', HAIR = '#26272c';
+
+// ---------- 基础 ----------
+function lp() { ctx.lineWidth = .75 / dpr * 1; ctx.setLineDash([]); }
+function line(x1, y1, x2, y2, col = INK, w = .75, dash = []) {
+  ctx.beginPath(); ctx.setLineDash(dash); ctx.strokeStyle = col; ctx.lineWidth = w;
+  ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.setLineDash([]);
+}
+function text(str, x, y, col = GRAY, size = 9, align = 'left') {
+  ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'alphabetic';
+  ctx.font = `${size}px ui-monospace, "SF Mono", Menlo, Consolas, monospace`;
+  ctx.fillText(str, x, y);
+}
+function leader(x1, y1, x2, y2, label, side) {
+  line(x1, y1, x2, y2, GRAY, .6);
+  ctx.beginPath(); ctx.arc(x1, y1, 2.2, 0, 7); ctx.strokeStyle = GRAY; ctx.lineWidth = .3; ctx.stroke();
+  text(label, side === 'left' ? x2 - 8 : x2 + 8, y2, GRAY, 9, side === 'left' ? 'right' : 'left');
+}
+
+// ---------- 底 ----------
+const g = ctx.createRadialGradient(W / 2, H / 2, H * .1, W / 2, H / 2, H * .85);
+g.addColorStop(0, '#101115'); g.addColorStop(1, '#08090b');
+ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+ctx.strokeStyle = '#000';
+for (let x = 0; x < W; x += 24)
+  for (let y = 0; y < H; y += 24) {
+    ctx.fillStyle = `rgba(255,255,255,${.028 + rng() * .022})`;
+    ctx.fillRect(x + (rng() * .8), y + (rng() * .8), 1.1, 1.1);
+  }
+
+// ---------- 准线 / 大弧 ----------
+line(W / 2, -10, W / 2, H + 10, 'rgba(232,230,225,.10)', .6);
+ctx.beginPath(); ctx.arc(W / 2, H * .52, 300, Math.PI * .78, Math.PI * 1.72);
+ctx.strokeStyle = 'rgba(232,230,225,.12)'; ctx.lineWidth = .7; ctx.stroke();
+line(-10, 259, W + 10, 259, 'rgba(232,230,225,.07)', .6);
+
+// 边缘刻度
+for (let i = 0; i < 14; i++) {
+  const y = 60 + i * 24;
+  line(W - 34, y, W - 34 + (i % 5 === 0 ? 12 : 6), y, 'rgba(232,230,225,.22)', .6);
+}
+
+// ---------- 左：心电图 ----------
+const EX = 96, EY = 162, EW = 430, EH = 168, BASE = EY + EH * .58, AMP = 58;
+// 心电纸网格
+ctx.save();
+ctx.beginPath(); ctx.rect(EX, EY, EW, EH); ctx.clip();
+for (let x = EX; x <= EX + EW; x += 8) line(x, EY, x, EY + EH, 'rgba(255,255,255,.035)', .4);
+for (let y = EY; y <= EY + EH; y += 8) line(EX, y, EX + EW, y, 'rgba(255,255,255,.035)', .4);
+ctx.restore();
+
+function beat(t) { // 心动周期 t∈[0,1)
+  const G = (c0, w, a) => a * Math.exp(-((t - c0) * (t - c0)) / (2 * w * w));
+  return G(.10, .028, .10) + G(.225, .011, -.13) + G(.252, .0082, 1.0) + G(.277, .012, -.24) + G(.50, .052, .19);
+}
+const periods = 4.2;
+ctx.beginPath();
+for (let px = 0; px <= EW; px += 1) {
+  const x = px / EW * periods, t = x % 1;
+  const y = BASE - beat(t) * AMP;
+  px === 0 ? ctx.moveTo(EX, y) : ctx.lineTo(EX + px, y);
+}
+ctx.strokeStyle = INK; ctx.lineWidth = 1.15; ctx.shadowColor = 'rgba(232,230,225,.45)'; ctx.shadowBlur = 3;
+ctx.stroke(); ctx.shadowBlur = 0;
+// 采样点
+for (let k = 0; k <= 46; k++) {
+  const t = (k / 46) * periods % 1, px = (k / 46) * EW;
+  ctx.beginPath(); ctx.arc(EX + px, BASE - beat(t) * AMP, .9, 0, 7);
+  ctx.fillStyle = 'rgba(232,230,225,.55)'; ctx.fill();
+}
+leader(EX + 30, BASE - AMP, EX + 122, BASE - 176, 'F01  心电  /  72 bpm', 'left');
+text('ECG  II  ·  0.5–40 Hz', EX, EY + EH + 16, DIM, 8.5);
+
+// ---------- 中：地震波 ----------
+const QX = 430, QY = 352, QW = 360, QH = 150, QB = QY + QH / 2;
+function quake(x) {
+  const env = Math.exp(-x * 3.1) * (1 - Math.exp(-x * 38));
+  return env * (Math.sin(x * 88 + 1.1) * .55 + Math.sin(x * 231 + 2.3) * .27 + Math.sin(x * 397 + .4) * .18);
+}
+ctx.beginPath();
+for (let px = 0; px <= QW; px += 1) {
+  const y = QB - quake(px / QW) * 64;
+  px === 0 ? ctx.moveTo(QX, y) : ctx.lineTo(QX + px, y);
+}
+ctx.strokeStyle = INK; ctx.lineWidth = .9; ctx.stroke();
+// 对称负半轴（更细）
+ctx.beginPath();
+for (let px = 0; px <= QW; px += 1) {
+  const y = QB + quake(px / QW) * 64;
+  px === 0 ? ctx.moveTo(QX, y) : ctx.lineTo(QX + px, y);
+}
+ctx.strokeStyle = 'rgba(232,230,225,.34)'; ctx.lineWidth = .7; ctx.stroke();
+line(QX - 10, QB, QX + QW + 10, QB, 'rgba(232,230,225,.18)', .6, [3, 4]);
+// 包络虚线
+ctx.beginPath();
+for (let px = 0; px <= QW; px += 2) {
+  const x = px / QW, e = Math.exp(-x * 3.1) * (1 - Math.exp(-x * 38)) * 64;
+  px === 0 ? ctx.moveTo(QX, QB - e) : ctx.lineTo(QX + px, QB - e);
+}
+ctx.setLineDash([2, 5]); ctx.strokeStyle = 'rgba(232,230,225,.25)'; ctx.lineWidth = .6; ctx.stroke(); ctx.setLineDash([]);
+leader(QX + QW - 60, QB - 70, QX + QW - 4, QB - 118, 'F02  震波  /  M 4.7', 'left');
+text('SEISMO  ·  Δt 0.02 s  ·  P→S', QX, QY + QH + 18, DIM, 8.5);
+// 局部取样框
+ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(232,230,225,.30)'; ctx.lineWidth = .6;
+ctx.strokeRect(QX - 6, QB - 78, 132, 156); ctx.setLineDash([]);
+text('SEG.02', QX + 2, QB - 84, DIM, 7.5);
+
+// ---------- 右：烈度圈 ----------
+const IX = 948, IY = 300;
+[[42, .55], [70, .30], [98, .38], [126, .20], [158, .10]].forEach(([r, a]) => {
+  ctx.beginPath(); ctx.arc(IX, IY, r, 0, 7); ctx.strokeStyle = `rgba(232,230,225,${a})`; ctx.lineWidth = .7; ctx.stroke();
+});
+for (let i = 0; i < 36; i++) {
+  const a = i / 36 * Math.PI * 2, r0 = 42 + (i % 3) * 28, r1 = r0 + (i % 4 === 0 ? 9 : 4);
+  line(IX + Math.cos(a) * r0, IY + Math.sin(a) * r0, IX + Math.cos(a) * r1, IY + Math.sin(a) * r1,
+    'rgba(232,230,225,.26)', .55);
+}
+ctx.beginPath(); ctx.arc(IX, IY, 3.4, 0, 7); ctx.fillStyle = INK; ctx.fill();
+leader(IX + 108, IY - 88, W - 46, IY - 132, 'F03  烈度  /  R 42 km', 'left');
+text('MMI  IV', IX - 20, IY + 176, DIM, 8.5);
+
+// ---------- 正负反转块 ----------
+const RX = 906, RY = 596, RW = 218, RH = 132;
+ctx.fillStyle = '#e8e6e1'; ctx.fillRect(RX, RY, RW, RH);
+ctx.save(); ctx.beginPath(); ctx.rect(RX, RY, RW, RH); ctx.clip();
+ctx.strokeStyle = '#0b0c0e';
+for (let k = 0; k < 3; k++) {
+  ctx.beginPath();
+  for (let px = 0; px <= RW; px += 1) {
+    const t = px / RW * 3;
+    const y = RY + 34 + k * 32 - (beat((t + k * .31) % 1)) * 22;
+    px === 0 ? ctx.moveTo(RX + px, y) : ctx.lineTo(RX + px, y);
+  }
+  ctx.lineWidth = .8; ctx.stroke();
+}
+ctx.restore();
+ctx.strokeStyle = 'rgba(232,230,225,.4)'; ctx.lineWidth = .6; ctx.strokeRect(RX + .5, RY + .5, RW - 1, RH - 1);
+ctx.fillStyle = '#0b0c0e'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+ctx.font = '8px ui-monospace, monospace';
+ctx.fillText('NEG.', RX + 10, RY + RH - 10);
+
+// ---------- 大字 ----------
+ctx.textAlign = 'left';
+ctx.fillStyle = 'rgba(232,230,225,.88)';
+ctx.font = `600 ${72}px "Helvetica Neue", Arial, sans-serif`;
+ctx.fillText('SIGNAL', 44, H - 40);
+// 遮挡块
+ctx.fillStyle = '#0b0c0e';
+ctx.beginPath();
+ctx.moveTo(150, H - 118); ctx.lineTo(232, H - 126);
+ctx.lineTo(244, H - 22); ctx.lineTo(158, H - 12);
+ctx.closePath(); ctx.fill();
+
+// ---------- 边角标注 ----------
+text('12:04:11', 28, 30, DIM, 8.5);
+text('SAMPLE  REV. 3', W - 128, 30, DIM, 8.5, 'right');
+text('ref  A–A′', W - 128, 62, DIM, 8.5, 'right');
+text('px→mm  ×0.264', 28, H - 140, DIM, 8.5);
+text('records  3  /  gaps  1', RX - 150, RY + 22, DIM, 8.5);
+// 暗角
+const vg = ctx.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .95);
+vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.55)');
+ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+</script>
+</body>
+</html>
