@@ -168,6 +168,7 @@ When the word itself is the composition, treat it as a mass, not a headline.
 - **Weight 900, tracking −0.03 to −0.05em**, so strokes nearly touch and characters lock into one block.
 - **Serif or brush beats geometric sans** for CJK. A geometric sans at 200px reads as a logo; a serif at 200px reads as a shout.
 - **Cut it.** A rule, a photo, or a second line of type must cross the characters.
+- **Occlude it.** A form may sit on top of the display type, so only half the word survives. If the fragment still reads as a word, the composition is carrying it, not the lettering.
 - **Mix direction.** Vertical characters with horizontal Latin, or the reverse.
 - **Information exits to the edge** at 8–10px and never competes.
 - **One foreign object** inside the mass: a photo band, a colour block, a measured line.
@@ -193,6 +194,8 @@ Build in five layers, back to front:
 5. **front** — focus, display type, one or two fluorescent marks with bloom
 
 Each layer may occlude the one behind. A layer that never occludes is decoration.
+
+**Measurement grammar.** The technical read comes from the structure layer, not from decoration: a crosshair on centre lines, edge ticks, a dot or line grid at 6–10% opacity, small numbered boxes, and hairline leaders that end in a crosshair dot or a small flat tag. Keep every rule at 0.5–1px and one neutral step below structure — findable at 100%, invisible at 50%. Three to five tags per plate; more turns the plate into a UI mockup.
 
 **Clean ground, textured form.** The background stays one flat colour. Every grain, dot field, running-text texture, or scan pattern belongs to a *form* — clipped inside it, never wallpaper across the page. A textured ground is the single fastest way to make a plate look like a filter was applied.
 
@@ -330,6 +333,8 @@ Using two operators at once produces an illustration of the source, not a compos
 
 **Step 3 — series rule (only when a series is asked for)**
 Keep the skeleton and collision axis fixed. In V2 change one structural thing — not just the text: swap the skeleton (§2.5), swap the material base (photo → halftone → drawn), or move the focus to the opposite corner. Changing only language, copy, or accent hue is a duplicate, not a version.
+
+**Invert check.** Before calling a plate done, redraw it with ground and structure values swapped — one colour flip, no layout change. If the focus and the order still read, the composition is built on form; if it collapses, the values were doing the work. The inverted copy is also the cheapest V2 for a series: same skeleton, same material, opposite ground.
 
 **Batch gate:** if two plates in one delivery share both skeleton and material combination, one of them is not finished. Say which, and change it.
 
